@@ -3,17 +3,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'product.freezed.dart';
 part 'product.g.dart';
 
-enum ProductCategory {
-  souvenir,
-  jewelry,
-  clothing,
-  art,
-  food,
-  other
-}
+enum ProductCategory { souvenir, jewelry, clothing, art, food, other }
 
 @freezed
-class Product with _$Product {
+abstract class Product with _$Product {
   const Product._(); // Needed for custom getters
 
   const factory Product({
@@ -28,7 +21,8 @@ class Product with _$Product {
     required ProductCategory category,
   }) = _Product;
 
-  factory Product.fromJson(Map<String, dynamic> json) => _$ProductFromJson(json);
+  factory Product.fromJson(Map<String, dynamic> json) =>
+      _$ProductFromJson(json);
 
   double get finalPrice {
     final now = DateTime.now();

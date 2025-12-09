@@ -6,7 +6,7 @@ import '../../core/constants/device_constants.dart';
 part 'device_providers.g.dart';
 
 @riverpod
-List<DeviceInfo> referenceDevices(ReferenceDevicesRef ref) {
+List<DeviceInfo> referenceDevices(Rect ref) {
   return DeviceConstants.referenceDevices;
 }
 
@@ -17,7 +17,7 @@ class CurrentDeviceInfo extends _$CurrentDeviceInfo {
   @override
   DeviceInfo build() {
     // Default initial value, updated by generic observer or widget
-     return DeviceInfo.genericMobile();
+    return DeviceInfo.genericMobile();
   }
 
   void updateInfo(DeviceInfo info) {

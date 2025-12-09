@@ -6,7 +6,7 @@ part of 'device_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$referenceDevicesHash() => r'761d036be99197f6f0c2fb5df270c5c1a0a4958a';
+String _$referenceDevicesHash() => r'ab7db391e94c1a2d031aca53d31d01cbd61d8cd6';
 
 /// See also [referenceDevices].
 @ProviderFor(referenceDevices)

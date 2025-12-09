@@ -5,7 +5,7 @@ part 'cart.freezed.dart';
 part 'cart.g.dart';
 
 @freezed
-class Cart with _$Cart {
+abstract class Cart with _$Cart {
   const Cart._();
 
   const factory Cart({
@@ -15,7 +15,8 @@ class Cart with _$Cart {
   factory Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
 
   double get totalPrice {
-    return items.fold(0, (total, item) => total + (item.product.finalPrice * item.quantity));
+    return items.fold(
+        0, (total, item) => total + (item.product.finalPrice * item.quantity));
   }
 
   int get totalItems {
