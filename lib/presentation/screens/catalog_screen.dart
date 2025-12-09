@@ -117,6 +117,27 @@ class ProductCard extends ConsumerWidget {
                       ),
                     ),
                   ),
+                // Unique Badge
+                if (product.isUnique && !isSoldOut)
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.amber[800],
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Text(
+                        '✨ Unique',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 10),
+                      ),
+                    ),
+                  ),
                 // Discount Badge
                 if (hasDiscount && !isSoldOut)
                   Positioned(
@@ -130,7 +151,7 @@ class ProductCard extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Text(
-                        '🇩🇴 Independence Special',
+                        '🇩🇴 Special',
                         style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -228,19 +249,6 @@ class ProductCard extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    if (product.isUnique)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4.0),
-                        child: Flexible(
-                          child: Text(
-                            '✨ One of a Kind',
-                            style: TextStyle(
-                                color: Colors.amber[800],
-                                fontStyle: FontStyle.italic,
-                                fontSize: 12),
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),

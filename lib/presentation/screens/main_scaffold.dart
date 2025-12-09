@@ -1,13 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 
-class MainScaffold extends StatelessWidget {
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/entities/device_info.dart';
+import '../providers/device_providers.dart';
+
+class MainScaffold extends ConsumerWidget {
   final Widget child;
 
   const MainScaffold({super.key, required this.child});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Update Device Info Provider
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final mediaQuery = MediaQuery.of(context);
+      final info = DeviceInfo(
+        name: 'Current Device',
+        screenSize: mediaQuery.size,
+        orientation: mediaQuery.orientation,
+        pixelRatio: mediaQuery.devicePixelRatio,
+      );
+      ref.read(currentDeviceInfoProvider.notifier).updateInfo(info);
+    });
+
     return ScreenTypeLayout.builder(
       mobile: (context) => _MobileLayout(child: child),
       tablet: (context) => _DesktopLayout(
