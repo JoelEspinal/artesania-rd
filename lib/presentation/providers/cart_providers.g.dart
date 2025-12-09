@@ -29,14 +29,14 @@ String _$cartControllerHash() => r'c2231b8515a5a9b0d3c90ae9b4da10ebffe150e0';
 @ProviderFor(CartController)
 final cartControllerProvider =
     AutoDisposeAsyncNotifierProvider<CartController, Cart>.internal(
-  CartController.new,
-  name: r'cartControllerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$cartControllerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      CartController.new,
+      name: r'cartControllerProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$cartControllerHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$CartController = AutoDisposeAsyncNotifier<Cart>;
 // ignore_for_file: type=lint

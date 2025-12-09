@@ -12,7 +12,8 @@ part of 'device_info.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$DeviceInfo {
@@ -31,14 +32,16 @@ mixin _$DeviceInfo {
 /// @nodoc
 abstract class $DeviceInfoCopyWith<$Res> {
   factory $DeviceInfoCopyWith(
-          DeviceInfo value, $Res Function(DeviceInfo) then) =
-      _$DeviceInfoCopyWithImpl<$Res, DeviceInfo>;
+    DeviceInfo value,
+    $Res Function(DeviceInfo) then,
+  ) = _$DeviceInfoCopyWithImpl<$Res, DeviceInfo>;
   @useResult
-  $Res call(
-      {String name,
-      Size screenSize,
-      Orientation orientation,
-      double pixelRatio});
+  $Res call({
+    String name,
+    Size screenSize,
+    Orientation orientation,
+    double pixelRatio,
+  });
 }
 
 /// @nodoc
@@ -61,24 +64,27 @@ class _$DeviceInfoCopyWithImpl<$Res, $Val extends DeviceInfo>
     Object? orientation = null,
     Object? pixelRatio = null,
   }) {
-    return _then(_value.copyWith(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      screenSize: null == screenSize
-          ? _value.screenSize
-          : screenSize // ignore: cast_nullable_to_non_nullable
-              as Size,
-      orientation: null == orientation
-          ? _value.orientation
-          : orientation // ignore: cast_nullable_to_non_nullable
-              as Orientation,
-      pixelRatio: null == pixelRatio
-          ? _value.pixelRatio
-          : pixelRatio // ignore: cast_nullable_to_non_nullable
-              as double,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            screenSize: null == screenSize
+                ? _value.screenSize
+                : screenSize // ignore: cast_nullable_to_non_nullable
+                      as Size,
+            orientation: null == orientation
+                ? _value.orientation
+                : orientation // ignore: cast_nullable_to_non_nullable
+                      as Orientation,
+            pixelRatio: null == pixelRatio
+                ? _value.pixelRatio
+                : pixelRatio // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -86,15 +92,17 @@ class _$DeviceInfoCopyWithImpl<$Res, $Val extends DeviceInfo>
 abstract class _$$DeviceInfoImplCopyWith<$Res>
     implements $DeviceInfoCopyWith<$Res> {
   factory _$$DeviceInfoImplCopyWith(
-          _$DeviceInfoImpl value, $Res Function(_$DeviceInfoImpl) then) =
-      __$$DeviceInfoImplCopyWithImpl<$Res>;
+    _$DeviceInfoImpl value,
+    $Res Function(_$DeviceInfoImpl) then,
+  ) = __$$DeviceInfoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String name,
-      Size screenSize,
-      Orientation orientation,
-      double pixelRatio});
+  $Res call({
+    String name,
+    Size screenSize,
+    Orientation orientation,
+    double pixelRatio,
+  });
 }
 
 /// @nodoc
@@ -102,8 +110,9 @@ class __$$DeviceInfoImplCopyWithImpl<$Res>
     extends _$DeviceInfoCopyWithImpl<$Res, _$DeviceInfoImpl>
     implements _$$DeviceInfoImplCopyWith<$Res> {
   __$$DeviceInfoImplCopyWithImpl(
-      _$DeviceInfoImpl _value, $Res Function(_$DeviceInfoImpl) _then)
-      : super(_value, _then);
+    _$DeviceInfoImpl _value,
+    $Res Function(_$DeviceInfoImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of DeviceInfo
   /// with the given fields replaced by the non-null parameter values.
@@ -115,35 +124,38 @@ class __$$DeviceInfoImplCopyWithImpl<$Res>
     Object? orientation = null,
     Object? pixelRatio = null,
   }) {
-    return _then(_$DeviceInfoImpl(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      screenSize: null == screenSize
-          ? _value.screenSize
-          : screenSize // ignore: cast_nullable_to_non_nullable
-              as Size,
-      orientation: null == orientation
-          ? _value.orientation
-          : orientation // ignore: cast_nullable_to_non_nullable
-              as Orientation,
-      pixelRatio: null == pixelRatio
-          ? _value.pixelRatio
-          : pixelRatio // ignore: cast_nullable_to_non_nullable
-              as double,
-    ));
+    return _then(
+      _$DeviceInfoImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        screenSize: null == screenSize
+            ? _value.screenSize
+            : screenSize // ignore: cast_nullable_to_non_nullable
+                  as Size,
+        orientation: null == orientation
+            ? _value.orientation
+            : orientation // ignore: cast_nullable_to_non_nullable
+                  as Orientation,
+        pixelRatio: null == pixelRatio
+            ? _value.pixelRatio
+            : pixelRatio // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$DeviceInfoImpl implements _DeviceInfo {
-  const _$DeviceInfoImpl(
-      {required this.name,
-      required this.screenSize,
-      required this.orientation,
-      required this.pixelRatio});
+  const _$DeviceInfoImpl({
+    required this.name,
+    required this.screenSize,
+    required this.orientation,
+    required this.pixelRatio,
+  });
 
   @override
   final String name;
@@ -187,11 +199,12 @@ class _$DeviceInfoImpl implements _DeviceInfo {
 }
 
 abstract class _DeviceInfo implements DeviceInfo {
-  const factory _DeviceInfo(
-      {required final String name,
-      required final Size screenSize,
-      required final Orientation orientation,
-      required final double pixelRatio}) = _$DeviceInfoImpl;
+  const factory _DeviceInfo({
+    required final String name,
+    required final Size screenSize,
+    required final Orientation orientation,
+    required final double pixelRatio,
+  }) = _$DeviceInfoImpl;
 
   @override
   String get name;

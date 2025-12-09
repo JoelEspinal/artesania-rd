@@ -6,7 +6,7 @@ part of 'device_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$referenceDevicesHash() => r'ab7db391e94c1a2d031aca53d31d01cbd61d8cd6';
+String _$referenceDevicesHash() => r'f10d097d96a8712ea523dab6b46ea73b54ca949a';
 
 /// See also [referenceDevices].
 @ProviderFor(referenceDevices)
@@ -23,7 +23,7 @@ final referenceDevicesProvider = AutoDisposeProvider<List<DeviceInfo>>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef ReferenceDevicesRef = AutoDisposeProviderRef<List<DeviceInfo>>;
-String _$currentDeviceInfoHash() => r'cb5372c147f2b75027d5d8ee85bdf81406535ace';
+String _$currentDeviceInfoHash() => r'17a0a45edd45d5e8f46835b1277b12d2a3f33faa';
 
 /// Provides the current device information.
 /// This must be initialized or updated from the UI layer (MediaQuery).
@@ -32,14 +32,14 @@ String _$currentDeviceInfoHash() => r'cb5372c147f2b75027d5d8ee85bdf81406535ace';
 @ProviderFor(CurrentDeviceInfo)
 final currentDeviceInfoProvider =
     AutoDisposeNotifierProvider<CurrentDeviceInfo, DeviceInfo>.internal(
-  CurrentDeviceInfo.new,
-  name: r'currentDeviceInfoProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$currentDeviceInfoHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+      CurrentDeviceInfo.new,
+      name: r'currentDeviceInfoProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$currentDeviceInfoHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
 
 typedef _$CurrentDeviceInfo = AutoDisposeNotifier<DeviceInfo>;
 // ignore_for_file: type=lint

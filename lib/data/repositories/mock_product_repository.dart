@@ -63,7 +63,7 @@ class MockProductRepository implements IProductRepository {
         isUnique: false,
         category: ProductCategory.souvenir, // Should trigger discount checks
       ),
-       const Product(
+      const Product(
         id: '6',
         name: 'Mama Juana Bottle',
         crafterName: 'Abuela Recetas',
@@ -75,5 +75,17 @@ class MockProductRepository implements IProductRepository {
         category: ProductCategory.food,
       ),
     ];
+  }
+
+  @override
+  Future<List<Product>> fetchSimilarProducts(String productId) async {
+    // Simulate network delay
+    await Future.delayed(const Duration(milliseconds: 600));
+    
+    // Get all products (in a real app, you'd filter differently)
+    final allProducts = await fetchProducts();
+    
+    // Return products that are NOT the current one, taking up to 4
+    return allProducts.where((p) => p.id != productId).take(4).toList();
   }
 }

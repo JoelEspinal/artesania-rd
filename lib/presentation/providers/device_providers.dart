@@ -1,12 +1,13 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../domain/entities/device_info.dart';
+
 import '../../core/constants/device_constants.dart';
+import '../../domain/entities/device_info.dart';
 
 part 'device_providers.g.dart';
 
 @riverpod
-List<DeviceInfo> referenceDevices(Rect ref) {
+List<DeviceInfo> referenceDevices(Ref ref) {
   return DeviceConstants.referenceDevices;
 }
 
@@ -21,6 +22,7 @@ class CurrentDeviceInfo extends _$CurrentDeviceInfo {
   }
 
   void updateInfo(DeviceInfo info) {
-    state = info;
+    // state = info;
+    info;
   }
 }

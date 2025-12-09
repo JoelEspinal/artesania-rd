@@ -12,8 +12,9 @@ _$ProductImpl _$$ProductImplFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       crafterName: json['crafterName'] as String,
       description: json['description'] as String,
-      images:
-          (json['images'] as List<dynamic>).map((e) => e as String).toList(),
+      images: (json['images'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
       basePrice: (json['basePrice'] as num).toDouble(),
       stock: (json['stock'] as num).toInt(),
       isUnique: json['isUnique'] as bool,

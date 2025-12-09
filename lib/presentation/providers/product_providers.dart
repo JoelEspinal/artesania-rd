@@ -19,3 +19,8 @@ class ProductController extends _$ProductController {
     return repository.fetchProducts();
   }
 }
+
+@riverpod
+Future<List<Product>> similarProducts(Ref ref, String productId) {
+  return ref.watch(productRepositoryProvider).fetchSimilarProducts(productId);
+}
