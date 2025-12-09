@@ -4,6 +4,7 @@ import 'package:responsive_builder/responsive_builder.dart';
 
 import '../../domain/entities/product.dart';
 import '../providers/product_providers.dart';
+import '../providers/cart_providers.dart';
 
 class CatalogScreen extends ConsumerWidget {
   const CatalogScreen({super.key});
@@ -62,17 +63,18 @@ class CatalogScreen extends ConsumerWidget {
   }
 }
 
-class ProductCard extends StatelessWidget {
+class ProductCard extends ConsumerWidget {
   final Product product;
 
   const ProductCard({super.key, required this.product});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final isSoldOut = product.stock == 0;
     final hasDiscount = product.finalPrice < product.basePrice;
 
     return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8.0),
       elevation: 4,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -164,7 +166,7 @@ class ProductCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
-                    Flexible(
+                    SingleChildScrollView(
                       child: Text(
                         product.description,
                         style: Theme.of(context).textTheme.bodyMedium,
@@ -173,28 +175,56 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    // Price Section
+                    // Price and Actions
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        if (hasDiscount) ...[
-                          Text(
-                            '\$${product.basePrice.toStringAsFixed(2)}',
-                            style: const TextStyle(
-                              decoration: TextDecoration.lineThrough,
-                              color: Colors.grey,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                        ],
-                        Text(
-                          '\$${product.finalPrice.toStringAsFixed(2)}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontWeight: FontWeight.bold,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (hasDiscount)
+                              Text(
+                                '\$${product.basePrice.toStringAsFixed(2)}',
+                                style: const TextStyle(
+                                  decoration: TextDecoration.lineThrough,
+                                  color: Colors.grey,
+                                  fontSize: 12,
+                                ),
                               ),
+                            Text(
+                              '\$${product.finalPrice.toStringAsFixed(2)}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleLarge
+                                  ?.copyWith(
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                          ],
+                        ),
+                        // Add to Cart Button
+                        FilledButton.icon(
+                          onPressed: isSoldOut
+                              ? null
+                              : () {
+                                  ref
+                                      .read(cartControllerProvider.notifier)
+                                      .addToCart(product);
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content:
+                                          Text('${product.name} added to cart'),
+                                      duration: const Duration(seconds: 1),
+                                    ),
+                                  );
+                                },
+                          icon: const Icon(Icons.add_shopping_cart, size: 18),
+                          label: const Text('Add'),
+                          style: FilledButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                          ),
                         ),
                       ],
                     ),

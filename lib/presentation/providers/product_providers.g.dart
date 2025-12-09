@@ -6,7 +6,7 @@ part of 'product_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$productRepositoryHash() => r'8aa857a7d50c3606e4173f8c21beb7abe50fe18a';
+String _$productRepositoryHash() => r'a6e0a48d21a36a3f6a9a60daedc312c54c3b6664';
 
 /// See also [productRepository].
 @ProviderFor(productRepository)
