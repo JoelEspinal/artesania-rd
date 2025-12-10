@@ -16,14 +16,24 @@ class CatalogScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: productsAsync.when(
-          data: (products) => Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: OrientationLayoutBuilder(
-              portrait: (context) =>
-                  _buildGrid(context, products, isPortrait: true),
-              landscape: (context) =>
-                  _buildGrid(context, products, isPortrait: false),
-            ),
+          data: (products) => CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                floating: true,
+                snap: true,
+                title: Text(
+                  'Artesanía DR',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                centerTitle: true,
+                backgroundColor: Colors.white,
+                elevation: 0,
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.all(16.0),
+                sliver: _buildSliverGrid(context, products),
+              ),
+            ],
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (err, stack) => Center(child: Text('Error: $err')),
@@ -32,12 +42,18 @@ class CatalogScreen extends ConsumerWidget {
     );
   }
 
+  Widget _buildSliverGrid(BuildContext context, List<Product> products) {
+    return OrientationLayoutBuilder(
+      portrait: (context) => _buildGrid(context, products, isPortrait: true),
+      landscape: (context) => _buildGrid(context, products, isPortrait: false),
+    );
+  }
+
   Widget _buildGrid(
     BuildContext context,
     List<Product> products, {
     required bool isPortrait,
   }) {
-    // Desktop: 4, Tablet: 3, Mobile Landscape: 2, Mobile Portrait: 1
     int crossAxisCount = getValueForScreenType<int>(
       context: context,
       mobile: isPortrait ? 1 : 2,
@@ -45,17 +61,17 @@ class CatalogScreen extends ConsumerWidget {
       desktop: 4,
     );
 
-    return GridView.builder(
+    return SliverGrid(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
-        childAspectRatio: 0.7, // Taller for cleaner look
+        childAspectRatio: 0.7,
         crossAxisSpacing: 16,
         mainAxisSpacing: 24,
       ),
-      itemCount: products.length,
-      itemBuilder: (context, index) {
-        return ProductCard(product: products[index]);
-      },
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => ProductCard(product: products[index]),
+        childCount: products.length,
+      ),
     );
   }
 }

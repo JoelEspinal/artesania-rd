@@ -88,17 +88,42 @@ class _MobileLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _ProductImageGallery(images: product.images, isMobile: true),
-          Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: _ProductInfoSection(product: product),
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          expandedHeight: 400,
+          pinned: true,
+          stretch: true,
+          backgroundColor: Colors.white,
+          elevation: 0,
+          iconTheme: const IconThemeData(color: Colors.black), // Ensure back button is visible
+          flexibleSpace: FlexibleSpaceBar(
+            stretchModes: const [StretchMode.zoomBackground],
+            background: product.images.isNotEmpty
+                ? Image.network(
+                    product.images.first,
+                    fit: BoxFit.cover,
+                  )
+                : Container(color: Colors.grey[200]),
           ),
-        ],
-      ),
+        ),
+        SliverToBoxAdapter(
+          child: Container(
+            transform: Matrix4.translationValues(0.0, -20.0, 0.0), // Negative overlap
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+            ),
+            padding: const EdgeInsets.only(
+              left: 24.0,
+              right: 24.0,
+              top: 32.0, // Extra top padding to account for overlap
+              bottom: 24.0, 
+            ),
+            child: _ProductInfoSection(product: product, scrollable: false),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -129,18 +154,18 @@ class _ProductImageGallery extends StatelessWidget {
 
 class _ProductInfoSection extends ConsumerWidget {
   final Product product;
+  final bool scrollable;
 
-  const _ProductInfoSection({required this.product});
+  const _ProductInfoSection({required this.product, this.scrollable = true});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final hasDiscount = product.finalPrice < product.basePrice;
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    Widget content = Column( // Remove SingleChildScrollView here
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
           if (hasDiscount)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -279,13 +304,14 @@ class _ProductInfoSection extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           SingleChildScrollView(
-            padding: .all(2),
-            scrollDirection: .horizontal,
+            padding: const EdgeInsets.all(2),
+            scrollDirection: Axis.horizontal,
             child: _SimilarProductsList(productId: product.id),
           ),
         ],
-      ),
-    );
+      );
+      
+    return scrollable ? SingleChildScrollView(child: content) : content;
   }
 }
 
